@@ -29,6 +29,11 @@ export function isLocalMode() {
 // Jika mode cloud, membuat pool koneksi PostgreSQL dengan SSL untuk server non-lokal.
 function getClientKind() {
   if (isLocalMode()) {
+    if (process.env.VERCEL) {
+      throw new Error(
+        'DATABASE_URL belum diatur di Environment Variables Vercel. Tambahkan DATABASE_URL Supabase lalu Redeploy.'
+      );
+    }
     if (!pglite) {
       const dataDir = path.resolve(SERVER_ROOT, '..', 'database', 'local-pgdata');
       pglite = new PGlite(dataDir);
