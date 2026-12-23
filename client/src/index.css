@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Komponen gaya ringkas Monsakun — mudah diubah saat live coding */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-monsakun-green text-white font-display font-bold rounded-2xl border-2 border-monsakun-greenEdge shadow-[0_4px_0_#15803D] transition hover:brightness-105 active:translate-y-0.5 active:shadow-[0_2px_0_#15803D] disabled:opacity-45 disabled:shadow-none disabled:cursor-not-allowed disabled:active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-white text-monsakun-ink font-display font-bold rounded-2xl border-2 border-slate-300 shadow-[0_4px_0_#CBD5E1] transition hover:bg-slate-50 active:translate-y-0.5 active:shadow-[0_2px_0_#CBD5E1] disabled:opacity-45 disabled:shadow-none;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-rose-50 text-rose-700 font-display font-bold rounded-2xl border-2 border-rose-300 shadow-[0_4px_0_#FDA4AF] transition hover:bg-rose-100 active:translate-y-0.5 active:shadow-[0_2px_0_#FDA4AF];
+  }
+
+  .card-warm {
+    @apply bg-white border-2 border-monsakun-border rounded-3xl shadow-[0_4px_0_#E6DEC8];
+  }
+
+  .input-field {
+    @apply w-full px-3.5 py-2.5 bg-white border-2 border-monsakun-border rounded-xl text-sm text-monsakun-ink placeholder:text-slate-400 focus:outline-none focus:border-monsakun-blue focus:ring-2 focus:ring-sky-100;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop {
+  animation: popIn 0.28s ease-out both;
+}
