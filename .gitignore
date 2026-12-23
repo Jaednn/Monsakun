@@ -4,3 +4,5 @@ dist/
 .env.local
 database/local-pgdata/
 *.log
+"node_modules" 
+"dist" 
