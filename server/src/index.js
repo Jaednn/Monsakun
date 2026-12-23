@@ -17,10 +17,12 @@ import adminController from './controllers/adminController.js';
 export const app = express();
 
 // Daftar alamat frontend yang diizinkan mengakses API ini (diambil dari variabel CLIENT_URL).
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+const defaultOrigins = ['http://localhost:5173', 'https://monsakuntfm.vercel.app'];
+const envOrigins = (process.env.CLIENT_URL || '')
   .split(',')
   .map((o) => o.trim().replace(/\/$/, ''))
   .filter(Boolean);
+const allowedOrigins = Array.from(new Set([...defaultOrigins, ...envOrigins]));
 
 // Mengaktifkan pemeriksaan CORS agar hanya frontend resmi yang boleh memanggil API.
 app.use(
@@ -36,6 +38,11 @@ app.use(
 
 // Mengaktifkan pembacaan body request berformat JSON ke dalam req.body.
 app.use(express.json());
+
+// Endpoint root sederhana untuk mengecek apakah backend sudah online.
+app.get('/', (_req, res) => {
+  return res.json({ status: 'ok', message: 'Monsakun API berjalan.' });
+});
 
 // Endpoint publik untuk mengecek status server dan jenis database yang sedang aktif.
 app.get('/api/health', async (_req, res) => {
@@ -78,6 +85,9 @@ export async function bootstrapServer() {
     }
   }
 }
+
+// Ekspor default aplikasi Express untuk lingkungan serverless Vercel (@vercel/node).
+export default app;
 
 // Menjalankan server HTTP pada port yang ditentukan hanya jika file ini dieksekusi langsung.
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
